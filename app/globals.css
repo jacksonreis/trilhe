@@ -34,7 +34,7 @@ span strong, .icon-seguir {
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
-  background: var(--fundo);
+  background: linear-gradient(145deg, #fff, #f3f2ff);
   color: var(--tinta);
   font-family: "Averia Serif Libre", "Urbanist Variable", system-ui, sans-serif;
   font-size: 17px;
