@@ -151,7 +151,7 @@ function Painel({ p }: { p: Progresso }) {
         <span className={s.pilula} title="Vidas de hoje">❤️ {p.vidas_atuais}</span>
       </header>
 
-      <h2 className={s.saudacao}>Olá, {nome} <span aria-hidden>👋</span><small>Aprenda algo novo hoje.</small></h2>
+      <h2 className={s.saudacao}>Olá, {nome}. <br />Aprenda algo novo hoje</h2>
       <div className={s.metricas}>
         <Link href="/progresso" className={s.metrica}>
           <span className={`${s.metricaIcone} ${s.xpIcone}`} aria-hidden>✦</span>
