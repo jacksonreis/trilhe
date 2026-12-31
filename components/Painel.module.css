@@ -37,11 +37,9 @@
 .vidaIcone { background: #ffecef; }
 
 .destaque { display: block; padding: 18px 20px; margin-top: 15px; color: #fff; background: 
-  linear-gradient(125deg, #4362eee8 0%, #4362eea4 58%, #4362ee3b 100%);
+  linear-gradient(125deg, #4362ee 0%, #4362eee3 58%, #4362eed0 100%);
 
-  border-width: 1px;
-    border-style: solid;
-    border-color: rgba(255, 255, 255, 0.9);
+  
 
    box-shadow: 0 12px 28px rgb(92 83 222 / .24); }
 .destaqueTopo { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
