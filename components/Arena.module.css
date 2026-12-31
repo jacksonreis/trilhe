@@ -1,0 +1,64 @@
+.arena { display: flex; flex-direction: column; }
+.topo { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+.fechar { display: flex; align-items: center; color: var(--suave); padding: 4px; }
+.voltar { display: flex; align-items: center; border: 0; background: none; color: var(--suave); padding: 2px 4px; }
+.trilho { flex: 1; height: 14px; background: var(--linha); border-radius: 99px; overflow: hidden; }
+.barra { height: 100%; background: var(--verde); border-radius: 99px; }
+.vidas { font-weight: 700; white-space: nowrap; }
+.etapa { flex: 1; display: flex; flex-direction: column; gap: 18px; }
+.etapa h1 { font-size: 1.7rem; line-height: 1.15; }
+.resumo {
+  background: var(--cartao);
+  color: var(--tinta);
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--linha);
+  font-size: 1rem;
+}
+.base { position: sticky; bottom: 0; margin-top: auto; padding: 14px 0 6px; background: var(--fundo); }
+
+.selo { font-weight: 800; color: var(--marca); }
+.enunciado { font-size: 1.2rem; font-weight: 700; white-space: pre-wrap; }
+.cenario { white-space: pre-wrap; }
+.opcoes { display: grid; gap: 12px; }
+.opcao, .bloco {
+  background: var(--cartao);
+  border: 2px solid var(--linha);
+  border-bottom-width: 4px;
+  border-radius: 14px;
+}
+.opcao { padding: 14px 16px; text-align: left; overflow-wrap: anywhere; }
+.marcada { border-color: var(--marca); background: #ececee; }
+.bloco { padding: 9px 13px; font: 0.88rem var(--mono); }
+.resposta, .banco { display: flex; flex-wrap: wrap; gap: 9px; align-content: flex-start; }
+.resposta { min-height: 112px; padding: 14px 0; border-block: 2px dashed var(--linha); }
+
+.banner {
+  position: fixed;
+  inset: auto 0 0 0;
+  padding: 20px max(20px, calc((100vw - 480px) / 2)) calc(20px + env(safe-area-inset-bottom));
+  display: grid;
+  gap: 10px;
+  max-height: 60dvh;
+  overflow-y: auto;
+}
+.certo { background: var(--verde-fundo); color: #0f5c30; }
+.errado { background: var(--vermelho-fundo); color: #8b1d28; }
+.banner strong { font-size: 1.25rem; }
+.espaco { height: 230px; flex: none; }
+
+.lembrete {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: none;
+  border: 0;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.lapis { width: 220px; height: 170px; }
+.lembrete small { font-size: 0.85rem; font-weight: 400; color: var(--suave); }

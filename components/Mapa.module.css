@@ -1,0 +1,19 @@
+.topo { margin: 24px 0 28px; }
+.topo h1 { font-size: 1.7rem; line-height: 1.15; }
+.voltar { display: inline-flex; align-items: center; gap: 4px; color: var(--suave); font-size: 0.9rem; }
+.caminho { list-style: none; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.caminho li { display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 200px; }
+.no {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 1.7rem;
+  color: #fff;
+}
+.feita { background: var(--verde); box-shadow: 0 6px 0 #14703b; }
+.atual { background: var(--marca); box-shadow: 0 6px 0 var(--marca-escura); }
+.fechada { background: var(--linha); box-shadow: 0 6px 0 #d2d2d7; filter: grayscale(1); }
+.nome { margin-top: 12px; font-weight: 700; line-height: 1.2; }
+.nome small { display: block; font-weight: 400; color: var(--suave); }

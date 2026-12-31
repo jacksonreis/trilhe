@@ -1,0 +1,25 @@
+.pagina { padding-top: 28px; min-height: 100dvh; display: flex; flex-direction: column; }
+.voltar { display: inline-flex; align-items: center; width: fit-content; border: 0; background: none; color: var(--suave); margin-bottom: 34px; }
+.trilha { color: var(--marca); font-weight: 700; margin-bottom: 16px; }
+.pagina h1 { font-size: 29px; line-height: 1.2; margin-bottom: 14px; }
+.ajuda { color: var(--suave); margin: 0 0 28px; }
+.rotuloNome { display: block; margin: 20px 0 8px; font-weight: 700; }
+.campoNome { width: 100%; border: 1px solid var(--linha); border-radius: 14px; background: var(--cartao); padding: 15px 16px; }
+.campoNome:focus { border-color: var(--marca); outline: 3px solid color-mix(in srgb, var(--marca) 22%, transparent); }
+.opcoes { display: grid; gap: 12px; margin: 26px 0; }
+.opcoes button { letter-spacing: -4%; border: 1px solid var(--linha); border-radius: 14px; background: var(--cartao); padding: 16px; text-align: left; }
+.opcoes button:hover, .opcoes .selecionada { border-color: var(--marca); background: #eef1ff; }
+.progresso { color: var(--marca); font-weight: 700; margin-bottom: 14px; }
+.base { position: sticky; bottom: 0; width: 100%; margin-top: auto; padding: 14px 0 6px; background: var(--fundo); }
+.ilustracao { display: grid; place-items: center; margin: 12px 0 20px; }
+.ilustracao svg { width: min(220px, 70vw); overflow: visible; animation: livro-flutua 2.4s ease-in-out infinite; }
+.capa { fill: #4361ee; stroke: #262626; stroke-width: 5; stroke-linejoin: round; }
+.dobra { fill: none; stroke: #262626; stroke-width: 5; stroke-linecap: round; transform-origin: center; animation: livro-abre 2.4s ease-in-out infinite; }
+.linhaPagina { fill: none; stroke: #262626; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 45; stroke-dashoffset: 45; animation: linhas-aparecem 2.4s ease-in-out infinite; }
+@keyframes livro-flutua { 0%, 100% { transform: translateY(2px) rotate(-1deg); } 50% { transform: translateY(-5px) rotate(1deg); } }
+@keyframes livro-abre { 0%, 100% { transform: scaleY(.94); } 50% { transform: scaleY(1.04); } }
+@keyframes linhas-aparecem { 0%, 20% { stroke-dashoffset: 45; } 55%, 100% { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ilustracao svg, .dobra, .linhaPagina { animation: none; }
+  .linhaPagina { stroke-dashoffset: 0; }
+}

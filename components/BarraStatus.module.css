@@ -1,0 +1,10 @@
+.barra {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 18px;
+  background: var(--cartao);
+  border: 2px solid var(--linha);
+  border-radius: 999px;
+  font-weight: 700;
+}
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
