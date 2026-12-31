@@ -1,10 +1,5 @@
 .tela { display: flex; flex-direction: column; gap: 14px; padding-bottom: 110px; }
-.card { padding: 18px;
-    background: var(--cartao);
-    border: 2px solid var(--linha);
-    border-bottom-width: 4px;
-    border-radius: 14px;
- }
+.card { padding: 18px; background: var(--cartao); border-radius: 24px; box-shadow: 0 6px 20px rgb(0 0 0 / 0.05); }
 .card h2 { font-size: 1.1rem; margin-bottom: 10px; }
 .card p { color: var(--suave); font-size: 0.9rem; margin-top: 6px; }
 .card progress { width: 100%; height: 10px; appearance: none; border: 0; border-radius: 99px; overflow: hidden; background: #ececee; }
