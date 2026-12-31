@@ -27,7 +27,7 @@
 .saudacao { margin: 28px 0 20px !important; }
 .saudacao > span { font-size: 1.45rem; }
 .saudacao small { margin-top: 7px; font-size: .98rem; font-weight: 400; }
-.metricas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.metricas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
 .metrica { min-width: 0; min-height: 142px; padding: 14px 12px; border: 1px solid rgb(255 255 255 / .9); border-radius: 23px; background: linear-gradient(145deg, #fff, #f3f2ff); box-shadow: 0 7px 22px rgb(81 77 155 / .07); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 5px; }
 .metrica strong { font-size: 1.35rem; line-height: 1.1; }
 .metrica small { font-size: .7rem; line-height: 1.25; }
@@ -36,7 +36,14 @@
 .fogoIcone { background: #fff0e9; }
 .vidaIcone { background: #ffecef; }
 
-.destaque { display: block; padding: 18px 20px; margin-top: 15px; color: #fff; background: linear-gradient(125deg, #5868e8 0%, #7154e8 58%, #885be6 100%); box-shadow: 0 12px 28px rgb(92 83 222 / .24); }
+.destaque { display: block; padding: 18px 20px; margin-top: 15px; color: #fff; background: 
+  linear-gradient(125deg, #4362eee8 0%, #4362eea4 58%, #4362ee3b 100%);
+
+  border-width: 1px;
+    border-style: solid;
+    border-color: rgba(255, 255, 255, 0.9);
+
+   box-shadow: 0 12px 28px rgb(92 83 222 / .24); }
 .destaqueTopo { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
 .destaqueTopo small, .destaqueRodape small { color: rgb(255 255 255 / .82); }
 .alvo { width: 29px; height: 29px; display: grid; place-items: center; border-radius: 50%; background: rgb(255 255 255 / .2); font-size: 1.25rem; }
@@ -46,7 +53,7 @@
 .progressoTrilha span { display: block; height: 100%; min-width: 0; border-radius: inherit; background: #fff; transition: width .25s ease; }
 .destaqueRodape { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
 .destaqueRodape small { font-size: .75rem; }
-.comecar { display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 999px; background: #fff; color: #5149c9; font-weight: 700; font-size: .86rem; white-space: nowrap; }
+.comecar { display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 999px; background: #fff; color: var(--marca); font-weight: 700; font-size: .86rem; white-space: nowrap; }
 .comecar span { font-size: 1.2rem; line-height: 1; }
 
 .tituloAtividades { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 25px 0 12px; }
