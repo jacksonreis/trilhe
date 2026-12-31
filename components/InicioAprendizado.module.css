@@ -3,7 +3,7 @@
 .trilha { color: var(--marca); font-weight: 700; margin-bottom: 16px; }
 .pagina h1 { font-size: 29px; line-height: 1.2; margin-bottom: 14px; }
 .ajuda { color: var(--suave); margin: 0 0 28px; }
-.rotuloNome { display: block; margin: 20px 0 8px; font-weight: 700; }
+.rotuloNome { display: block; margin: 20px 0 8px; font-weight: 700; letter-spacing: -4%;}
 .campoNome { width: 100%; border: 1px solid var(--linha); border-radius: 14px; background: var(--cartao); padding: 15px 16px; }
 .campoNome:focus { border-color: var(--marca); outline: 3px solid color-mix(in srgb, var(--marca) 22%, transparent); }
 .opcoes { display: grid; gap: 12px; margin: 26px 0; }

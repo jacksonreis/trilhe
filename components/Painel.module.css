@@ -6,6 +6,8 @@
 .apresentacao h1 { max-width: 340px; margin: 0 auto; }
 .acoes, .acesso { display: grid; gap: 12px; width: 100%; }
 .botaoSecundario { background: transparent; color: var(--marca); border: 1px solid var(--marca); }
+.google { display: flex; align-items: center; justify-content: center; gap: 10px; background: #fff; color: #262626; border: 1px solid var(--linha); }
+.googleMarca { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: #4285f4; background: #f1f4ff; font: 800 1rem Arial, sans-serif; }
 .acesso { text-align: left; }
 .acesso label { display: grid; gap: 6px; font-weight: 700; }
 .acesso input { width: 100%; border: 1px solid var(--linha); border-radius: 14px; padding: 13px 14px; background: var(--cartao); }
@@ -13,35 +15,53 @@
 
 .nota { margin-top: 20px; text-align: center; color: var(--suave); font-size: 0.9rem; }
 
-.painel { padding-bottom: 110px; }
-.painel h2 { font-size: 1.7rem; font-weight: 600; margin: 33px 0 23px; }
+.painel { padding: 24px 20px 110px; }
+.painel h2 { font-size: 1.7rem; font-weight: 600; }
 .painel small { display: block; color: var(--suave); font-size: 0.85rem; }
 .cabecalho { display: flex; align-items: center; gap: 12px; }
 .cabecalho div { flex: 1; line-height: 1.25; min-width: 0; overflow-wrap: anywhere; }
-.avatar { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--tinta); color: #fff; font-weight: 800; }
+.avatar { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(145deg, #8278f6, #4d56df); color: #fff; font-weight: 800; box-shadow: 0 5px 14px rgb(79 70 229 / .22); }
 .pilula { padding: 10px 14px; background: var(--cartao); border-radius: 999px; font-weight: 700; white-space: nowrap; }
 
 .card, .destaque, .atividades a { background: var(--cartao); border-radius: 26px; box-shadow: 0 6px 22px rgb(0 0 0 / 0.05); }
-.dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.card { display: flex; flex-direction: column; gap: 8px; padding: 18px 16px; line-height: 1.2; min-width: 0; }
-.titulo { display: flex; justify-content: space-between; gap: 8px; }
-.colunas { display: flex; gap: 8px; margin-top: auto; padding-top: 8px; }
-.colunas i { flex: 1; height: 46px; border-radius: 8px; background: #ececee; }
-.colunas i.cheia { background: var(--tinta); }
-.numeros { display: flex; gap: 18px; }
-.numeros b { font-size: 1.3rem; }
-.card svg { width: 100%; margin-top: auto; fill: none; stroke: var(--tinta); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.saudacao { margin: 28px 0 20px !important; }
+.saudacao > span { font-size: 1.45rem; }
+.saudacao small { margin-top: 7px; font-size: .98rem; font-weight: 400; }
+.metricas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.metrica { min-width: 0; min-height: 142px; padding: 14px 12px; border: 1px solid rgb(255 255 255 / .9); border-radius: 23px; background: linear-gradient(145deg, #fff, #f3f2ff); box-shadow: 0 7px 22px rgb(81 77 155 / .07); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 5px; }
+.metrica strong { font-size: 1.35rem; line-height: 1.1; }
+.metrica small { font-size: .7rem; line-height: 1.25; }
+.metricaIcone { width: 35px; height: 35px; margin-bottom: 5px; border-radius: 50%; display: grid; place-items: center; font-size: 1rem; }
+.xpIcone { background: #eeeaff; color: #6557dc; }
+.fogoIcone { background: #fff0e9; }
+.vidaIcone { background: #ffecef; }
 
-.destaque { display: flex; align-items: center; gap: 12px; padding: 20px; margin-top: 12px; }
-.destaque > div:first-child { flex: 1; min-width: 0; }
-.destaque strong { display: block; font-size: 1.15rem; line-height: 1.25; }
-.destaque p { color: var(--suave); font-size: 0.9rem; margin: 6px 0 14px; }
-.comecar { display: inline-block; padding: 10px 20px; border-radius: 999px; background: #4361ee; color: #fff; font-weight: 700; }
-.anel { width: 108px; height: 108px; flex: none; display: grid; place-items: center; border-radius: 50%; background: conic-gradient(var(--tinta) var(--parte), #e6e6e9 0); }
-.anel span { width: 98px; height: 98px; display: grid; place-items: center; border-radius: 50%; background: var(--cartao); font: 700 1.6rem var(--mono); }
+.destaque { display: block; padding: 18px 20px; margin-top: 15px; color: #fff; background: linear-gradient(125deg, #5868e8 0%, #7154e8 58%, #885be6 100%); box-shadow: 0 12px 28px rgb(92 83 222 / .24); }
+.destaqueTopo { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+.destaqueTopo small, .destaqueRodape small { color: rgb(255 255 255 / .82); }
+.alvo { width: 29px; height: 29px; display: grid; place-items: center; border-radius: 50%; background: rgb(255 255 255 / .2); font-size: 1.25rem; }
+.destaque strong { display: block; font-size: 1.45rem; line-height: 1.25; }
+.destaque p { color: rgb(255 255 255 / .82); font-size: .9rem; margin: 0px 0 10px; }
+.progressoTrilha { height: 10px; overflow: hidden; border-radius: 999px; background: rgb(255 255 255 / .27); }
+.progressoTrilha span { display: block; height: 100%; min-width: 0; border-radius: inherit; background: #fff; transition: width .25s ease; }
+.destaqueRodape { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+.destaqueRodape small { font-size: .75rem; }
+.comecar { display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 999px; background: #fff; color: #5149c9; font-weight: 700; font-size: .86rem; white-space: nowrap; }
+.comecar span { font-size: 1.2rem; line-height: 1; }
 
-.sub { color: var(--suave); margin: -8px 0 12px; font-size: 0.9rem; }
+.tituloAtividades { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 25px 0 12px; }
+.tituloAtividades h2 { font-size: 1.35rem; }
+.tituloAtividades > span { color: var(--suave); font-size: .8rem; white-space: nowrap; }
 .atividades { list-style: none; display: grid; gap: 10px; }
-.atividades a { display: flex; align-items: center; gap: 14px; padding: 20px 18px; }
+.atividades a { display: flex; align-items: center; gap: 14px; padding: 15px 16px; border-radius: 20px; }
 .atividades a > span:nth-child(2) { flex: 1; line-height: 1.3; }
 .sigla { width: 36px; font: 700 0.85rem var(--mono); text-align: center; }
+.painel > .link { margin-top: 12px; }
+
+@media (max-width: 380px) {
+  .metricas { gap: 7px; }
+  .metrica { min-height: 130px; padding: 12px 9px; }
+  .metrica small { font-size: .65rem; }
+  .destaque { padding: 18px; }
+  .destaqueRodape { align-items: flex-start; flex-direction: column; }
+}

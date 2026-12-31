@@ -4,12 +4,18 @@ import Image from "next/image";
 import { useEffect, useState, type FormEvent } from "react";
 import Abas from "./Abas";
 import ListaTrilhas from "./ListaTrilhas";
-import { dia, useProgresso, XP_POR_LICAO, type Progresso } from "@/lib/progresso";
+import { useProgresso, type Progresso } from "@/lib/progresso";
 import { andamento, nomeDaLicao, trilhaAtual } from "@/lib/resumo";
 import { supabase, sincronizar } from "@/lib/supabase";
 import s from "./Painel.module.css";
 
-export default function Inicio({ selecionarTrilha = false }: { selecionarTrilha?: boolean }) {
+export default function Inicio({
+  selecionarTrilha = false,
+  mostrarPainel = false,
+}: {
+  selecionarTrilha?: boolean;
+  mostrarPainel?: boolean;
+}) {
   const p = useProgresso();
   const [boasVindas, setBoasVindas] = useState(true);
   const [entrar, setEntrar] = useState(false);
@@ -26,7 +32,7 @@ export default function Inicio({ selecionarTrilha = false }: { selecionarTrilha?
       </main>
     );
   }
-  if (p.licoes_concluidas.length === 0) {
+  if (p.licoes_concluidas.length === 0 && !mostrarPainel) {
     if (boasVindas) {
       async function autenticar(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
@@ -50,6 +56,26 @@ export default function Inicio({ selecionarTrilha = false }: { selecionarTrilha?
           setEnviando(false);
         }
       }
+      async function entrarComGoogle() {
+        if (!supabase) {
+          setAviso("O acesso à conta ainda não está configurado.");
+          return;
+        }
+        setEnviando(true);
+        setAviso("");
+        try {
+          const { error } = await supabase.auth.signInWithOAuth({
+            provider: "google",
+            options: {
+              redirectTo: `${window.location.origin}/?inicio=1`,
+            },
+          });
+          if (error) throw error;
+        } catch {
+          setAviso("Não foi possível iniciar o acesso com Google. Tente novamente.");
+          setEnviando(false);
+        }
+      }
       return (
         <main className={`${s.boasVindas} ${s.apresentacao}`}>
           <div className={s.apresentacaoConteudo}>
@@ -62,11 +88,20 @@ export default function Inicio({ selecionarTrilha = false }: { selecionarTrilha?
               <label>Senha<input name="senha" type="password" autoComplete="current-password" required /></label>
               <p role="status">{aviso}</p>
               <button className="botao" disabled={enviando}>{enviando ? "Aguarde…" : "Entrar"}</button>
+              <button type="button" className={`botao ${s.google}`} onClick={entrarComGoogle} disabled={enviando}>
+                <span className={s.googleMarca} aria-hidden>G</span>
+                Continuar com Google
+              </button>
               <button type="button" className="link" onClick={() => setEntrar(false)}>Voltar</button>
             </form>
           ) : (
             <div className={s.acoes}>
               <button className="botao" onClick={() => setBoasVindas(false)}>Começar</button>
+              <button className={`botao ${s.google}`} onClick={entrarComGoogle} disabled={enviando}>
+                <span className={s.googleMarca} aria-hidden>G</span>
+                Cadastrar ou entrar com Google
+              </button>
+              {aviso && <p role="status">{aviso}</p>}
               <button className={`botao ${s.botaoSecundario}`} onClick={() => setEntrar(true)}>Já tenho uma conta</button>
             </div>
           )}
@@ -102,10 +137,6 @@ function Painel({ p }: { p: Progresso }) {
   const { total, concluidas, proxima } = andamento(trilha, p.licoes_concluidas);
   const destino = proxima ? `/licao/${trilha.slug}/${proxima}` : `/trilha/${trilha.slug}`;
 
-  const semana = Array.from({ length: 7 }, (_, i) => p.xp_por_dia[dia(i - 6)] ?? 0);
-  const teto = Math.max(XP_POR_LICAO, ...semana);
-  const pontos = semana.map((xp, i) => `${4 + i * 22},${44 - (xp / teto) * 38}`).join(" ");
-
   const historico = [...p.licoes_concluidas].reverse();
   const visiveis = tudo ? historico : historico.slice(0, 3);
 
@@ -120,51 +151,47 @@ function Painel({ p }: { p: Progresso }) {
         <span className={s.pilula} title="Vidas de hoje">❤️ {p.vidas_atuais}</span>
       </header>
 
-      <h2>Olá, {nome}. <br /> Aprenda algo novo hoje</h2>
-      <div className={s.dupla}>
-        <Link href={destino} prefetch={false} className={s.card}>
-          <span className={s.titulo}>
-            <strong>{proxima ? "Continue sua trilha" : "Revise a trilha"}</strong>
-            <span aria-hidden>›</span>
-          </span>
-          <small>{trilha.titulo}</small>
-          <span className={s.colunas} aria-label={`${concluidas} de ${total} lições`} role="img">
-            {Array.from({ length: total }, (_, i) => (
-              <i key={i} className={i < concluidas ? s.cheia : ""} />
-            ))}
-          </span>
+      <h2 className={s.saudacao}>Olá, {nome} <span aria-hidden>👋</span><small>Aprenda algo novo hoje.</small></h2>
+      <div className={s.metricas}>
+        <Link href="/progresso" className={s.metrica}>
+          <span className={`${s.metricaIcone} ${s.xpIcone}`} aria-hidden>✦</span>
+          <strong>{p.xp_total}</strong>
+          <small>XP total</small>
         </Link>
-        <Link href="/progresso" className={s.card}>
-          <span className={s.titulo}>
-            <strong>XP</strong>
-            <span aria-hidden>›</span>
-          </span>
-          <span className={s.numeros}>
-            <span><b>{p.xp_total}</b><small>total</small></span>
-            <span><b>{p.ofensiva_dias}</b><small>{p.ofensiva_dias === 1 ? "dia 🔥" : "dias 🔥"}</small></span>
-          </span>
-          <svg viewBox="0 0 140 48" role="img" aria-label="XP nos últimos 7 dias">
-            <polyline points={pontos} />
-          </svg>
-        </Link>
+        <div className={s.metrica}>
+          <span className={`${s.metricaIcone} ${s.fogoIcone}`} aria-hidden>🔥</span>
+          <strong>{p.ofensiva_dias}</strong>
+          <small>{p.ofensiva_dias === 1 ? "dia seguido" : "dias seguidos"}</small>
+        </div>
+        <div className={s.metrica}>
+          <span className={`${s.metricaIcone} ${s.vidaIcone}`} aria-hidden>❤️</span>
+          <strong>{p.vidas_atuais}</strong>
+          <small>vidas</small>
+        </div>
       </div>
 
       <section className={s.destaque}>
-        <div>
+        <div className={s.destaqueTopo}>
+          <span className={s.alvo} aria-hidden>◎</span>
           <small>Trilha atual</small>
-          <strong>{trilha.titulo}</strong>
-          <p>{concluidas} de {total} lições concluídas</p>
-          <Link href={destino} prefetch={false} className={s.comecar}>
-            {proxima ? "Começar agora" : "Ver mapa"}
-          </Link>
         </div>
-        <div className={s.anel} style={{ "--parte": `${(concluidas / total) * 360}deg` } as React.CSSProperties}>
-          <span aria-hidden>{trilha.icone}</span>
+        <strong>{trilha.titulo}</strong>
+        <p>{concluidas} de {total} lições concluídas</p>
+        <div className={s.progressoTrilha} role="img" aria-label={`${concluidas} de ${total} lições concluídas`}>
+          <span style={{ width: `${(concluidas / total) * 100}%` }} />
+        </div>
+        <div className={s.destaqueRodape}>
+          <small>{Math.round((concluidas / total) * 100)}% concluído</small>
+          <Link href={destino} prefetch={false} className={s.comecar}>
+            {proxima ? "Continuar trilha" : "Ver mapa"} <span aria-hidden>›</span>
+          </Link>
         </div>
       </section>
 
-      <h2>Atividades recentes</h2>
-      <p className={s.sub}>{historico.length} {historico.length === 1 ? "lição" : "lições"}</p>
+      <div className={s.tituloAtividades}>
+        <h2>Atividades recentes</h2>
+        <span>{historico.length} {historico.length === 1 ? "lição" : "lições"}</span>
+      </div>
       <ul className={s.atividades}>
         {visiveis.map((id) => {
           const l = nomeDaLicao(id);

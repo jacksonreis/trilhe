@@ -12,6 +12,7 @@ Sem configurar nada: 3 trilhas, 9 lições, XP, ofensiva e vidas salvos no apare
    Se já rodou a versão anterior, rode só: `ALTER TABLE progresso_usuarios ADD COLUMN xp_por_dia JSONB DEFAULT '{}'::jsonb;`
 2. Copie `.env.example` para `.env.local` e preencha as chaves.
 3. Para testar, desligue "Confirm email" (Authentication > Providers > Email). Antes de lançar, configure um SMTP próprio e religue.
+4. Para acesso com Google, habilite Google em Authentication > Providers > Google e informe as credenciais OAuth do Google. Adicione a URL da aplicação às Redirect URLs do Supabase (por exemplo, `http://localhost:3000/**` e a URL de produção).
 
 ## Ligar o Gemini (lições 4 a 6)
 Preencha `GEMINI_API_KEY` (Google AI Studio). Os temas vêm de `lib/trilhas.ts`; para ter mais lições, acrescente temas.
