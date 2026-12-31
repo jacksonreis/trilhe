@@ -26,11 +26,11 @@ span strong, .icon-seguir {
   font-size: 22px;
 }
 
-.trilhe-text { 
-    color: var(--marca);
-    font-weight: 800; 
+.trilhe-logo {
+  display: block;
+  width: min(80px, 100%);
+  height: auto;
 }
-
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {

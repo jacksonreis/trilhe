@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useState, type FormEvent } from "react";
 import Abas from "./Abas";
 import ListaTrilhas from "./ListaTrilhas";
@@ -18,7 +19,7 @@ export default function Inicio({ selecionarTrilha = false }: { selecionarTrilha?
   if (selecionarTrilha) {
     return (
       <main className={s.boasVindas}>
-        <p className="trilhe-text">trilhe</p>
+        <Image src="/logo/logo-trilhe.png" alt="Trilhe" width={180} height={60} className="trilhe-logo" />
         <h1>O que você quer aprender em 5 minutos por dia?</h1>
         <ListaTrilhas destino="licao" />
         <p className={s.nota}>Sem cadastro para começar.</p>
@@ -52,7 +53,7 @@ export default function Inicio({ selecionarTrilha = false }: { selecionarTrilha?
       return (
         <main className={`${s.boasVindas} ${s.apresentacao}`}>
           <div className={s.apresentacaoConteudo}>
-            <p className={`trilhe-text ${s.marca}`}>trilhe</p>
+            <Image src="/logo/logo-trilhe.png" alt="Trilhe" width={220} height={74} className={`trilhe-logo ${s.marca}`} />
             <h1>Aprender, entender e praticar.</h1>
           </div>
           {entrar ? (
@@ -74,7 +75,7 @@ export default function Inicio({ selecionarTrilha = false }: { selecionarTrilha?
     }
     return (
       <main className={s.boasVindas}>
-        <p className="trilhe-text">trilhe</p>
+        <Image src="/logo/logo-trilhe.png" alt="Trilhe" width={180} height={60} className="trilhe-logo" />
         <h1>O que você quer aprender em 5 minutos por dia?</h1>
         <ListaTrilhas destino="licao" />
         <p className={s.nota}>Sem cadastro para começar.</p>
