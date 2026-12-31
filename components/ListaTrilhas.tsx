@@ -28,7 +28,7 @@ export default function ListaTrilhas({ destino }: { destino: "licao" | "mapa" })
               <strong>{t.titulo}</strong>
               <small>{t.descricao}</small>
             </span>
-            <span aria-hidden>›</span>
+            <span className="icon-seguir" aria-hidden>›</span>
           </Link>
         </li>
       ))}

@@ -14,8 +14,8 @@ export default function Inicio({ selecionarTrilha = false }: { selecionarTrilha?
   if (selecionarTrilha) {
     return (
       <main className={s.boasVindas}>
-        <p className={s.marca}>trilhe</p>
-        <h1>O que você quer aprender em <span className="span-roxo">5 minutos</span> por dia?</h1>
+        <p className="trilhe-text">trilhe</p>
+        <h1>O que você quer aprender em 5 minutos por dia?</h1>
         <ListaTrilhas destino="licao" />
         <p className={s.nota}>Sem cadastro para começar.</p>
       </main>
@@ -24,7 +24,7 @@ export default function Inicio({ selecionarTrilha = false }: { selecionarTrilha?
   if (p.licoes_concluidas.length === 0) {
     return (
       <main className={s.boasVindas}>
-        <p className={s.marca}>trilhe</p>
+        <p className="trilhe-text">trilhe</p>
         <h1>O que você quer aprender em 5 minutos por dia?</h1>
         <ListaTrilhas destino="licao" />
         <p className={s.nota}>Sem cadastro para começar.</p>

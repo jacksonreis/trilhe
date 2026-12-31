@@ -17,9 +17,20 @@ button {
   letter-spacing: -4%;
 }
 
-.span-roxo {
+span strong, .icon-seguir {
   color: var(--marca);
 }
+
+.icon-seguir {
+  width: 20px;
+  font-size: 22px;
+}
+
+.trilhe-text { 
+    color: var(--marca);
+    font-weight: 800; 
+}
+
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
