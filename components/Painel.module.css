@@ -1,5 +1,15 @@
 .boasVindas { display: flex; flex-direction: column; justify-content: center; }
 .boasVindas h1 { font-size: 2rem; line-height: 1.08; margin: 6px 0 26px; }
+.apresentacao { min-height: 100dvh; justify-content: space-between; text-align: center; padding-top: 20vh; padding-bottom: max(32px, env(safe-area-inset-bottom)); }
+.apresentacaoConteudo { margin: auto 0; }
+.apresentacao .marca { font-size: 1.15rem; margin-bottom: 18px; }
+.apresentacao h1 { max-width: 340px; margin: 0 auto; }
+.acoes, .acesso { display: grid; gap: 12px; width: 100%; }
+.botaoSecundario { background: transparent; color: var(--marca); border: 1px solid var(--marca); }
+.acesso { text-align: left; }
+.acesso label { display: grid; gap: 6px; font-weight: 700; }
+.acesso input { width: 100%; border: 1px solid var(--linha); border-radius: 14px; padding: 13px 14px; background: var(--cartao); }
+.acesso [role="status"] { color: var(--vermelho); font-size: .9rem; }
 
 .nota { margin-top: 20px; text-align: center; color: var(--suave); font-size: 0.9rem; }
 

@@ -1,15 +1,19 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Abas from "./Abas";
 import ListaTrilhas from "./ListaTrilhas";
 import { dia, useProgresso, XP_POR_LICAO, type Progresso } from "@/lib/progresso";
 import { andamento, nomeDaLicao, trilhaAtual } from "@/lib/resumo";
-import { supabase } from "@/lib/supabase";
+import { supabase, sincronizar } from "@/lib/supabase";
 import s from "./Painel.module.css";
 
 export default function Inicio({ selecionarTrilha = false }: { selecionarTrilha?: boolean }) {
   const p = useProgresso();
+  const [boasVindas, setBoasVindas] = useState(true);
+  const [entrar, setEntrar] = useState(false);
+  const [aviso, setAviso] = useState("");
+  const [enviando, setEnviando] = useState(false);
   if (!p) return <main aria-busy="true" />;
   if (selecionarTrilha) {
     return (
@@ -22,6 +26,52 @@ export default function Inicio({ selecionarTrilha = false }: { selecionarTrilha?
     );
   }
   if (p.licoes_concluidas.length === 0) {
+    if (boasVindas) {
+      async function autenticar(e: FormEvent<HTMLFormElement>) {
+        e.preventDefault();
+        if (!supabase) {
+          setAviso("O acesso à conta ainda não está configurado.");
+          return;
+        }
+        const dados = new FormData(e.currentTarget);
+        setEnviando(true);
+        setAviso("");
+        try {
+          const { error } = await supabase.auth.signInWithPassword({
+            email: String(dados.get("email")),
+            password: String(dados.get("senha")),
+          });
+          if (error) setAviso("E-mail ou senha incorretos.");
+          else await sincronizar();
+        } catch {
+          setAviso("Sem conexão com o servidor. Tente de novo.");
+        } finally {
+          setEnviando(false);
+        }
+      }
+      return (
+        <main className={`${s.boasVindas} ${s.apresentacao}`}>
+          <div className={s.apresentacaoConteudo}>
+            <p className={`trilhe-text ${s.marca}`}>trilhe</p>
+            <h1>Aprender, entender e praticar.</h1>
+          </div>
+          {entrar ? (
+            <form className={s.acesso} onSubmit={autenticar}>
+              <label>E-mail<input name="email" type="email" autoComplete="email" required /></label>
+              <label>Senha<input name="senha" type="password" autoComplete="current-password" required /></label>
+              <p role="status">{aviso}</p>
+              <button className="botao" disabled={enviando}>{enviando ? "Aguarde…" : "Entrar"}</button>
+              <button type="button" className="link" onClick={() => setEntrar(false)}>Voltar</button>
+            </form>
+          ) : (
+            <div className={s.acoes}>
+              <button className="botao" onClick={() => setBoasVindas(false)}>Começar</button>
+              <button className={`botao ${s.botaoSecundario}`} onClick={() => setEntrar(true)}>Já tenho uma conta</button>
+            </div>
+          )}
+        </main>
+      );
+    }
     return (
       <main className={s.boasVindas}>
         <p className="trilhe-text">trilhe</p>
