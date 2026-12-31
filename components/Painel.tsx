@@ -183,7 +183,7 @@ function Painel({ p }: { p: Progresso }) {
         <div className={s.destaqueRodape}>
           <small>{Math.round((concluidas / total) * 100)}% concluído</small>
           <Link href={destino} prefetch={false} className={s.comecar}>
-            {proxima ? "Continuar trilha" : "Ver mapa"} <span aria-hidden>›</span>
+            {proxima ? "Continuar" : "Ver mapa"} <span aria-hidden>›</span>
           </Link>
         </div>
       </section>
