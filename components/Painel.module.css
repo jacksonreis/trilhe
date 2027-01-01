@@ -44,9 +44,17 @@
 .metrica strong { font-size: 1.35rem; line-height: 1.1; }
 .metrica small { font-size: .7rem; line-height: 1.25; }
 .metricaIcone { width: 35px; height: 35px; margin-bottom: 5px; border-radius: 50%; display: grid; place-items: center; font-size: 1rem; }
+
+.metrica svg {
+  width: 20px;
+  display: inline;
+
+}
+
 .xpIcone { background: #eeeaff; color: #6557dc; }
 .fogoIcone { background: #fff0e9; }
-.vidaIcone { background: #ffecef; }
+.vidaIcone {
+   background: #ffecef; }
 
 .destaque { display: block; padding: 18px 20px; margin-top: 13px; color: var(--marca); background: var(--cartao);
     border: 2px solid var(--linha);
