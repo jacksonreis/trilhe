@@ -12,7 +12,7 @@
   box-shadow: 0 8px 28px rgb(0 0 0 / 0.12);
   z-index: 5;
 
-  background: linear-gradient(145deg, #fff, #f3f2ff);
+  background-color: #ffff;
     border: 1px solid #ffffffe6;
 }
 .nav a {

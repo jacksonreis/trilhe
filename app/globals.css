@@ -21,6 +21,10 @@ span strong, .icon-seguir {
   color: var(--marca);
 }
 
+h2 strong {
+  color: var(--marca);
+}
+
 .icon-seguir {
   width: 20px;
   font-size: 22px;
@@ -34,7 +38,7 @@ span strong, .icon-seguir {
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
-  background: linear-gradient(145deg, #fff, #f3f2ff);
+  background-color: var(--fundo);
   color: var(--tinta);
   font-family: "Averia Serif Libre", "Urbanist Variable", system-ui, sans-serif;
   font-size: 17px;
