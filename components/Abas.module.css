@@ -14,6 +14,7 @@
 
   background-color: #ffff;
     border: 1px solid #ffffffe6;
+  touch-action: pan-y;
 }
 .nav a {
   display: flex;
@@ -25,6 +26,7 @@
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--suave);
+  transition: background-color 240ms cubic-bezier(.22, 1, .36, 1), color 180ms ease, transform 180ms ease;
 }
-.nav a.ativa { background: #ececee; color: var(--tinta); }
+.nav a.ativa { background: #e2e2e5; color: var(--tinta); transform: scale(1.02); }
 .nav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }

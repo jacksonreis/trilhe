@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useRef } from "react";
 import s from "./Abas.module.css";
 
 const ABAS = [
@@ -12,12 +13,50 @@ const ABAS = [
 
 export default function Abas() {
   const rota = usePathname();
+  const router = useRouter();
+  const arrasto = useRef<{ x: number; indice: number } | null>(null);
+  const navegouArrastando = useRef(false);
   return (
-    <nav className={s.nav} aria-label="Principal">
+    <nav
+      className={s.nav}
+      aria-label="Principal"
+      onPointerDown={(e) => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        const link = (e.target as HTMLElement).closest("a");
+        if (!link) return;
+        arrasto.current = { x: e.clientX, indice: ABAS.findIndex((a) => link.getAttribute("href") === a.href) };
+        navegouArrastando.current = false;
+      }}
+      onPointerUp={(e) => {
+        const inicio = arrasto.current;
+        arrasto.current = null;
+        if (!inicio || inicio.indice < 0) return;
+        const deslocamento = e.clientX - inicio.x;
+        if (Math.abs(deslocamento) < 32) return;
+        const larguraAba = e.currentTarget.clientWidth / ABAS.length;
+        const passos = Math.max(1, Math.round(Math.abs(deslocamento) / larguraAba));
+        const indice = Math.max(0, Math.min(ABAS.length - 1, inicio.indice + (deslocamento < 0 ? passos : -passos)));
+        if (indice === inicio.indice) return;
+        navegouArrastando.current = true;
+        router.push(ABAS[indice].href);
+      }}
+      onPointerCancel={() => { arrasto.current = null; }}
+    >
       {ABAS.map((a) => {
-        const ativa = a.href === "/" ? rota === "/" : rota.startsWith(a.href.replace(/s$/, ""));
+        const ativa = a.href.startsWith("/?") ? rota === "/" : rota.startsWith(a.href.replace(/s$/, ""));
         return (
-          <Link key={a.href} href={a.href} className={ativa ? s.ativa : undefined} aria-current={ativa ? "page" : undefined}>
+          <Link
+            key={a.href}
+            href={a.href}
+            className={ativa ? s.ativa : undefined}
+            aria-current={ativa ? "page" : undefined}
+            onClick={(e) => {
+              if (navegouArrastando.current) {
+                e.preventDefault();
+                navegouArrastando.current = false;
+              }
+            }}
+          >
             <svg viewBox="0 0 24 24" aria-hidden>
               <path d={a.icone} />
             </svg>

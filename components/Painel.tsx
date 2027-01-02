@@ -2,6 +2,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState, type FormEvent } from "react";
+import SetaVoltar from "./SetaVoltar";
 import Abas from "./Abas";
 import ListaTrilhas from "./ListaTrilhas";
 import { useProgresso, type Progresso } from "@/lib/progresso";
@@ -25,6 +26,9 @@ export default function Inicio({
   if (selecionarTrilha) {
     return (
       <main className={s.boasVindas}>
+        <Link href="/" onClick={() => setBoasVindas(true)} className={s.voltar} aria-label="Voltar para Aprender, entender e praticar">
+          <SetaVoltar />
+        </Link>
         <Image src="/logo/logo-trilhe.png" alt="Trilhe" width={180} height={60} className="trilhe-logo" />
         <h1>O que você quer aprender em 5 minutos por dia?</h1>
         <ListaTrilhas destino="licao" />
@@ -97,10 +101,6 @@ export default function Inicio({
           ) : (
             <div className={s.acoes}>
               <button className="botao" onClick={() => setBoasVindas(false)}>Começar</button>
-              <button className={`botao ${s.google}`} onClick={entrarComGoogle} disabled={enviando}>
-                <span className={s.googleMarca} aria-hidden>G</span>
-                Cadastrar ou entrar com Google
-              </button>
               {aviso && <p role="status">{aviso}</p>}
               <button className={`botao ${s.botaoSecundario}`} onClick={() => setEntrar(true)}>Já tenho uma conta</button>
             </div>
@@ -110,6 +110,9 @@ export default function Inicio({
     }
     return (
       <main className={s.boasVindas}>
+        <Link href="/" onClick={() => setBoasVindas(true)} className={s.voltar} aria-label="Voltar para Aprender, entender e praticar">
+          <SetaVoltar />
+        </Link>
         <Image src="/logo/logo-trilhe.png" alt="Trilhe" width={180} height={60} className="trilhe-logo" />
         <h1>O que você quer aprender em 5 minutos por dia?</h1>
         <ListaTrilhas destino="licao" />

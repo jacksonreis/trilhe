@@ -1,4 +1,6 @@
-.boasVindas { display: flex; flex-direction: column; justify-content: center; }
+.boasVindas { position: relative; display: flex; flex-direction: column; justify-content: center; }
+.voltar { display: inline-flex; align-items: center; width: fit-content; border: 0; background: none; color: var(--suave); margin-bottom: 34px; }
+.boasVindas:not(.apresentacao) .voltar { position: absolute; top: 28px; left: 20px; margin: 0; }
 .boasVindas h1 { font-size: 1.8rem; line-height: 1.08; margin: 6px 0 26px; }
 .apresentacao { min-height: 100dvh; justify-content: space-between; text-align: center; padding-top: 20vh; padding-bottom: max(32px, env(safe-area-inset-bottom)); }
 .apresentacaoConteudo { margin: auto 0; }
@@ -21,7 +23,8 @@
 .cabecalho { display: flex; align-items: center; gap: 12px; }
 .cabecalho div { flex: 1; line-height: 1.25; min-width: 0; overflow-wrap: anywhere; }
 .avatar { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border-radius: 50%; background-color: var(--marca); color: #fff; font-weight: 800; box-shadow: 0 5px 14px rgb(79 70 229 / .22); }
-.pilula { padding: 10px 14px; background: var(--cartao); border-radius: 999px; font-weight: 700; white-space: nowrap; align-items: center; display: flex; gap: 4px;}
+.pilula { padding: 10px 14px; background: var(--cartao); border-radius: 999px; font-weight: 700; white-space: nowrap; align-items: center; display: flex; gap: 4px;
+box-shadow: 0 7px 22px #514d9b1c;}
 
 .pilula svg {
   width: 20px;
@@ -37,26 +40,32 @@
 .saudacao > span { font-size: 1.45rem; }
 .saudacao small { margin-top: 7px; font-size: .98rem; font-weight: 400; }
 .metricas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
-.metrica { min-width: 0; min-height: 100px; padding: 14px 12px; background: var(--cartao);
-  border-radius: 23px;
-    border: 2px solid var(--linha);
-    border-bottom-width: 4px; box-shadow: 0 7px 22px rgb(81 77 155 / .07); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 5px; }
-.metrica strong { font-size: 1.35rem; line-height: 1.1; }
-.metrica small { font-size: .7rem; line-height: 1.25; }
-.metricaIcone { width: 35px; height: 35px; margin-bottom: 5px; border-radius: 50%; display: grid; place-items: center; font-size: 1rem; }
+.metrica { position: relative; isolation: isolate; overflow: hidden; min-width: 0; min-height: 117px; padding: 16px 14px; background: var(--cartao);
+  border-radius: 24px;
+    border: 2px solid #e5e5e9;
+    border-bottom-width: 5px; box-shadow: 0 5px 12px rgb(35 35 50 / .12); display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0; }
+.metrica::before { content: ""; position: absolute; z-index: -1; left: 20%; right: -37%; bottom: -26px; height: 75px; border-radius: 110% 50% 0 0; transform: rotate(-9deg); }
+.metrica strong { font-size: 1.35rem; line-height: 1; }
+.metrica small { font-family: Georgia, "Times New Roman", serif; font-size: .7rem; line-height: 1.2; }
+.metricaIcone { position: absolute; z-index: 0; right: 4px; bottom: 1px; width: 61px; height: 61px; margin: 0; border-radius: 0; display: grid; place-items: center; font-size: 1rem; }
 
 .metrica svg {
-  width: 20px;
+  width: 100%;
+  height: 100%;
   display: inline;
-
+  filter: drop-shadow(1px 3px 1px rgb(0 0 0 / .12));
 }
 
-.xpIcone { background: #eeeaff; color: #6557dc; }
-.fogoIcone { background: #fff0e9; }
+.xpIcone { background: transparent; color: #6557dc; }
+.xpIcone::before, .fogoIcone::before, .vidaIcone::before { content: none; }
+.metrica:has(.xpIcone)::before { background: #fffbb0; }
+.metrica:has(.fogoIcone)::before { background: #ffd3b9; }
+.metrica:has(.vidaIcone)::before { background: #ffb8bd; }
+.fogoIcone { background: transparent; }
 .vidaIcone {
-   background: #ffecef; }
+   background: transparent; }
 
-.destaque { display: block; padding: 18px 20px; margin-top: 13px; color: var(--marca); background: var(--cartao);
+.destaque { display: block; padding: 13px 20px; margin-top: 13px; color: var(--marca); background: var(--cartao);
     border: 2px solid var(--linha);
     border-bottom-width: 4px;
     border-radius: 24px;
@@ -104,7 +113,7 @@
 
 @media (max-width: 380px) {
   .metricas { gap: 7px; }
-  .metrica { min-height: 130px; padding: 12px 9px; }
+  .metrica { min-height: 126px; padding: 12px 9px; }
   .metrica small { font-size: .65rem; }
   .destaque { padding: 18px; }
   .destaqueRodape { align-items: flex-start; flex-direction: column; }

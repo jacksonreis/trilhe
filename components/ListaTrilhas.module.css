@@ -1,15 +1,15 @@
 .lista { list-style: none; display: grid; gap: 12px; }
 .card { 
     display: flex;
-    gap: 14px;
+    gap: 10px;
     align-items: center;
-    padding: 18px 16px;
+    padding: 16px 14px;
 /*    box-shadow: 0 6px 20px rgb(0 0 0 / 0.05); */
 
     background: var(--cartao);
     border: 2px solid var(--linha);
     border-bottom-width: 4px;
-    border-radius: 14px;
+    border-radius: 24px;
 }
 
 .texto { flex: 1; line-height: 1.3; }
