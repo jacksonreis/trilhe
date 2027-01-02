@@ -1,0 +1,5 @@
+.pagina { padding-top: 28px; min-height: 100dvh; }
+.voltar { display: inline-flex; align-items: center; width: fit-content; margin-bottom: 34px; color: var(--suave); }
+.trilha { margin-bottom: 16px; color: var(--marca); font-weight: 700; }
+.pagina h1 { margin-bottom: 14px; font-size: 29px; line-height: 1.2; }
+.ajuda { margin-bottom: 28px; color: var(--suave); }

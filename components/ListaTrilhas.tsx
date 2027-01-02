@@ -1,13 +1,15 @@
 import Link from "next/link";
 import Image from "next/image";
-import { TRILHAS } from "@/lib/trilhas";
+import { subtrilhasDe, TRILHAS_PRINCIPAIS } from "@/lib/trilhas";
+import type { Slug } from "@/lib/tipos";
 import s from "./ListaTrilhas.module.css";
 
-/** Os 3 cards. Na primeira visita levam direto à lição; depois, ao mapa. */
-export default function ListaTrilhas({ destino }: { destino: "licao" | "mapa" }) {
+/** Lista as trilhas principais ou as subtrilhas de uma trilha. */
+export default function ListaTrilhas({ destino, pai }: { destino: "licao" | "mapa"; pai?: Slug }) {
+  const trilhas = pai ? subtrilhasDe(pai) : TRILHAS_PRINCIPAIS;
   return (
     <ul className={s.lista}>
-      {TRILHAS.map((t) => (
+      {trilhas.map((t) => (
         <li key={t.slug}>
           <Link
             href={`/aprender/${t.slug}`}

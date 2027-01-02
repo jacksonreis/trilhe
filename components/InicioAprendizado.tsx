@@ -24,16 +24,16 @@ export default function InicioAprendizado({
 
   const perguntas = [
     {
-      pergunta: `Qual afirmação sobre ${trilha.titulo} é mais adequada?`,
-      opcoes: ["Cada pessoa tem uma experiência individual.", "Todas as pessoas vivem da mesma forma.", "Não é necessário ouvir a pessoa."],
+      pergunta: `Como começar a conhecer ${trilha.titulo}?`,
+      opcoes: ["Estudar conceitos básicos e consultar fontes confiáveis.", "Presumir que todos os cursos e profissões são iguais.", "Evitar pesquisar sobre a área."],
     },
     {
-      pergunta: "O que ajuda a oferecer apoio respeitoso?",
-      opcoes: ["Perguntar sobre preferências e necessidades.", "Presumir o que a pessoa precisa.", "Decidir tudo sem conversar."],
+      pergunta: "O que ajuda a comparar cursos de uma área?",
+      opcoes: ["Pesquisar disciplinas, rotina e formação.", "Escolher apenas pelo nome.", "Ignorar duração e requisitos."],
     },
     {
-      pergunta: "Uma boa prática de inclusão é…",
-      opcoes: ["Remover barreiras e respeitar a autonomia.", "Excluir a pessoa da atividade.", "Usar uma única solução para todos."],
+      pergunta: "Onde conferir informações sobre formação e ingresso?",
+      opcoes: ["Nos canais oficiais das instituições.", "Em publicações sem fonte.", "Presumindo que todas as regras são iguais."],
     },
   ];
 
@@ -81,7 +81,7 @@ export default function InicioAprendizado({
           <SetaVoltar />
         </button>
       ) : (
-        <Link href="/?selecionar=1" className={s.voltar} aria-label="Voltar à escolha da trilha">
+        <Link href={trilha.pai ? `/aprender/${trilha.pai}` : "/?selecionar=1"} className={s.voltar} aria-label="Voltar à escolha da trilha">
           <SetaVoltar />
         </Link>
       )}

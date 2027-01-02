@@ -17,4 +17,18 @@ export interface Escolha {
   explicacao_feedback: string;
 }
 
-export type Slug = "autismo" | "tdah" | "sindrome-de-down";
+export type Slug =
+  | "autismo"
+  | "tdah"
+  | "sindrome-de-down"
+  | "ensino-superior"
+  | "saude"
+  | "direito-humanas"
+  | "exatas-tecnologia"
+  | "negocios"
+  | "nutricao"
+  | "enfermagem"
+  | "psicologia"
+  | "direito"
+  | "jornalismo"
+  | "publicidade-propaganda";

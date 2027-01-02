@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
-import { buscarTrilha } from "@/lib/trilhas";
+import { buscarTrilha, subtrilhasDe } from "@/lib/trilhas";
 import InicioAprendizado from "@/components/InicioAprendizado";
+import SelecaoSubtrilhas from "@/components/SelecaoSubtrilhas";
 
 export default async function PaginaAprender({
   params,
@@ -11,6 +12,9 @@ export default async function PaginaAprender({
 }) {
   const trilha = buscarTrilha((await params).slug);
   if (!trilha) notFound();
+  if (subtrilhasDe(trilha.slug).length > 0) {
+    return <SelecaoSubtrilhas trilha={trilha} />;
+  }
   const { etapa } = await searchParams;
   return <InicioAprendizado trilha={trilha} iniciarConclusao={etapa === "fim"} />;
 }
